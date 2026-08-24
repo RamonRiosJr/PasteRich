@@ -525,6 +525,13 @@ def quit_app(icon: pystray.Icon, item: Any) -> None:
     logging.info("Shutting down PasteRich.")
     icon.stop()
 
+def restart_app(icon: pystray.Icon, item: Any) -> None:
+    """Restarts the application completely."""
+    logging.info("Restarting PasteRich.")
+    icon.stop()
+    subprocess.Popen([sys.executable] + sys.argv[1:])
+    os._exit(0)
+
 def prompt_hotkey_change(icon: pystray.Icon, item: Any) -> None:
     """Spawns a native UI popup to change the hotkey dynamically."""
     default_hotkey = config.get('hotkey', 'f8')
@@ -707,6 +714,7 @@ def main() -> None:
         pystray.MenuItem('Paste Rich', paste_rich),
         pystray.MenuItem('Change Hotkey', prompt_hotkey_change),
         pystray.MenuItem('Refresh Hotkey', rebind_hotkey),
+        pystray.MenuItem('Restart App (Full Refresh)', restart_app),
         pystray.MenuItem('Check for Updates', check_for_updates_wrapper),
         pystray.MenuItem('Run on Startup', toggle_startup, checked=is_startup_enabled),
         pystray.MenuItem(pystray.Menu.SEPARATOR, None),
