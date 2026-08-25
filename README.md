@@ -7,6 +7,7 @@
   [![Version](https://img.shields.io/badge/version-1.2.5-blue.svg)](#)
   [![Platform](https://img.shields.io/badge/platform-windows%20%7C%20macos%20%7C%20linux-lightgrey)](#)
   [![Python](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
+  [![Changelog](https://img.shields.io/badge/changelog-view-green)](CHANGELOG.md)
 </div>
 
 ---
