@@ -16,7 +16,7 @@ import urllib.error
 import shutil
 from PIL import Image
 from typing import Optional, Dict, Any
-__version__ = "1.2.4"
+__version__ = "1.2.5"
 
 # ---------------------------------------------------------
 # OS-Specific Imports and Helpers
