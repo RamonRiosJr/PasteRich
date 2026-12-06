@@ -1,102 +1,159 @@
 <div align="center">
   <img src="assets/icon.png" width="128" height="128" alt="PasteRich Logo">
   <h1>PasteRich</h1>
-  <p><b>A lightweight, cross-platform background daemon for converting raw Markdown to Rich Text on the fly.</b></p>
-  
-  [![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](https://opensource.org/licenses/MIT)
-  [![Version](https://img.shields.io/badge/version-1.2.5-blue.svg)](#)
-  [![Platform](https://img.shields.io/badge/platform-windows%20%7C%20macos%20%7C%20linux-lightgrey)](#)
+  <h3>AI content. Perfectly pasted.</h3>
+  <p><b>The lightweight formatting companion for ChatGPT, Claude, Gemini, and other AI tools.</b></p>
+  <p>Stop fixing broken Markdown in Word, Outlook, and Google Docs. Copy from AI, press one keyboard shortcut, and paste clean rich text—100% locally and offline.</p>
+
+  [![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
+  [![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](https://github.com/RamonRiosJr/PasteRich/releases/latest)
+  [![Platform](https://img.shields.io/badge/platform-windows%20%7C%20macos%20%7C%20linux-lightgrey)](https://github.com/RamonRiosJr/PasteRich/releases/latest)
   [![Python](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
+  [![Website](https://img.shields.io/badge/website-ramonrios.net%2Fpasterich-0ea5e9.svg)](https://ramonrios.net/pasterich)
   [![Changelog](https://img.shields.io/badge/changelog-view-green)](CHANGELOG.md)
 </div>
 
 ---
 
-## ⚡ Overview
+## Stop Fixing Formatting. Just Paste.
 
-**PasteRich** solves a massive friction point for developers: copying Markdown documentation, snippets, or AI outputs, and needing to paste them into enterprise applications (Microsoft Word, Outlook, Teams, Google Docs) without losing formatting.
+AI creates the content. PasteRich makes it ready to use.
 
-Instead of running a heavy Electron application, PasteRich operates as an ultra-lightweight background system daemon. Copy any raw markdown text, hit your global hotkey, and PasteRich will instantly convert it to HTML/RTF, inject it into your OS clipboard, and seamlessly paste it directly into your active window.
+When you copy a report, table, email, or code snippet from **ChatGPT**, **Claude**, or **Gemini**, pasting it into Microsoft Word, Outlook, Teams, or Google Docs leaves behind raw `**asterisks**`, `### headings`, broken pipe tables, and unstyled code blocks.
 
----
+**PasteRich** is not another AI writer, Markdown editor, or clipboard history manager. It is a tiny native desktop utility that runs silently in your system tray/menu bar and turns AI-generated Markdown into cleanly styled rich text the moment you press **`F8`** (or any shortcut you choose).
 
-## ✨ Features
-
-- 🖥️ **Cross-Platform Native Clipboards:** Supports Windows (`CF_HTML`), macOS (`NSPasteboard` via RTF), and Linux (`xclip`/`xsel`).
-- 🪶 **Zero-Overhead Daemon:** Runs silently in the system tray. Absolutely no heavy frontend frameworks.
-- ⌨️ **Dynamic Hotkey GUI:** Change your global shortcut instantly via a native UI popup. No app restarts required!
-- 🔄 **Auto-Updates:** Built-in update checker directly from GitHub releases with seamless one-click downloads.
-- 🚀 **First-Run Welcome Screen:** Clean UI on first launch showing your current hotkey and instructions.
-- 🚀 **Auto-Start:** Built-in support to register itself to run on system boot.
-- 🎨 **Smart CSS Styling:** Uses GitHub's aesthetic for tables, blockquotes, and text.
-- 🧑‍💻 **Code Highlighting:** Full syntax highlighting for code blocks via Pygments (Defaults to `Monokai`).
-- 🧠 **Smart Pass-Through:** If the clipboard doesn't contain Markdown, the hotkey acts exactly like a normal paste!
+```text
+ChatGPT / Claude / Gemini  ──▶  Copy response  ──▶  Press F8  ──▶  Word / Outlook / Google Docs
+   (Markdown output)            (Stay in app)      (100% local)     (Ready-to-use rich text)
+```
 
 ---
 
-## 🚀 Installation & Usage
+## Why PasteRich vs. Other Approaches
 
-The easiest way to use PasteRich is to download the standalone compiled executable from the **[Releases](#)** page. No installation required!
-
-### 1. Run the Executable
-Launch `PasteRich`. A purple clipboard icon will appear in your system tray/menu bar.
-
-### 2. Copy Markdown
-Copy any text containing Markdown elements (e.g. `**bold**`, `# headers`, or ` ```python `).
-
-### 3. Hit the Hotkey!
-Switch to your target application (Word, Outlook, etc.) and press the global hotkey:
-*   **Windows & Linux:** `F8` (Default)
-*   **macOS:** `F8` (Default)
-
-The markdown will be rendered as beautiful rich text instantly!
+| Typical Alternative | Competitor Approach | PasteRich Approach |
+| :--- | :--- | :--- |
+| **Markdown editors** | Open a separate editor to paste & export | **Stay in your current app** — convert directly on paste |
+| **Browser converters** | Switch tabs, paste into a web tool, copy again | **Desktop-wide workflow** — works across Word, Outlook, Teams, Docs, Notion, Slack |
+| **Word-only add-ins** | Locked inside Microsoft Word | **Cross-platform utility** — Windows (`CF_HTML`), macOS (`NSPasteboard` RTF), Linux (`xclip`) |
+| **Document exporters** | Save and manage `.docx` / `.pdf` files | **Simply copy and paste** — preserves original clipboard text right after pasting |
 
 ---
 
-## ⚙️ Configuration
+## Key Features
 
-You can dynamically change your hotkey by **right-clicking the tray icon** and selecting **Change Hotkey**. You can also manually **Check for Updates** or **Refresh Hotkey** from this menu. 
+- **One Keyboard Shortcut (`F8` default):** Copy from ChatGPT, Claude, Gemini, or any editor, switch to your destination app, and press `F8` (customizable anytime via the dark-mode **Change Shortcut...** dialog).
+- **5 Built-In Formatting Profiles:** Right-click the tray icon → **Formatting Profile** to switch instantly between:
+  1. **Word Professional** *(default)* — Calibri/Segoe UI, navy headings, crisp bordered & zebra-striped tables tailored for Word and Outlook.
+  2. **Modern (GitHub)** — Clean GitHub-inspired styling with Monokai syntax highlighting.
+  3. **Minimal** — Lightweight neutral typography ideal for Gmail, Outlook emails, and Google Docs.
+  4. **Academic** — Georgia/Times serif typography with formal print-ready table rules.
+  5. **Code Documentation** — High-clarity engineering spec styling with inline code pills and Monokai blocks.
+- **10-Second Interactive First-Run Demo:** Copies a realistic AI sample to your clipboard, lets you preview the output, and confirms your first formatted paste live.
+- **Clear Paste Confirmation:** Optional non-intrusive system tray notification & tray tooltip update confirming which profile was applied.
+- **Smart AI Markdown Normalization:** Automatically fixes missing blank lines before lists, tables, and fenced code blocks, and handles Windows `CRLF` line endings cleanly.
+- **Smart Pass-Through:** If your clipboard holds plain text without Markdown syntax, pressing `F8` performs a normal paste (`Ctrl+V` / `Cmd+V`).
+- **Custom CSS Override (`style.css`):** Drop a `style.css` next to the PasteRich executable to apply your own corporate or personal styling.
 
-For advanced configuration, PasteRich creates a `config.json` in the same directory as the executable.
+---
+
+## Local-First & Offline Privacy
+
+People paste confidential business proposals, clinical notes, internal reports, and source code into desktop apps every day.
+
+- **100% Local Formatting:** Every Markdown-to-HTML/RTF conversion happens locally on your CPU in milliseconds—zero cloud conversion, zero external API calls, and no account required.
+- **Offline Ready:** Works completely offline. Optional background GitHub update checks can be turned off anytime via **Tray Menu → Preferences → Auto-Check for Updates**.
+- **Optional Opt-In Plugins Only:** External AI/MCP plugins in `plugins/` are disabled by default and never load unless you explicitly enable and configure them in `config.json`.
+
+---
+
+## Download & Install (Windows · macOS · Linux)
+
+Grab the latest standalone build from **[GitHub Releases](https://github.com/RamonRiosJr/PasteRich/releases/latest)** or **[ramonrios.net/pasterich](https://ramonrios.net/pasterich)**.
+
+### Windows
+1. Download **[PasteRich-Windows.exe](https://github.com/RamonRiosJr/PasteRich/releases/latest/download/PasteRich-Windows.exe)** (portable standalone executable—no installer required).
+2. Double-click `PasteRich-Windows.exe` (if SmartScreen prompts on first run of a new release, click **More info → Run anyway**).
+3. Complete the 10-second welcome demo, or copy any AI response and press **`F8`** inside Word, Outlook, or Teams.
+
+### macOS
+1. Download **[PasteRich-macOS.zip](https://github.com/RamonRiosJr/PasteRich/releases/latest/download/PasteRich-macOS.zip)** and unzip it.
+2. Remove the macOS quarantine attribute for unsigned open-source builds if needed:
+   ```bash
+   xattr -cr PasteRich
+   chmod +x PasteRich
+   ```
+3. Launch `PasteRich` and grant **Accessibility / Input Monitoring** permission in **System Settings → Privacy & Security** so global hotkeys work across apps.
+
+### Linux
+1. Install `xclip` (required for X11 HTML clipboard injection):
+   ```bash
+   sudo apt install -y xclip
+   ```
+2. Download **[PasteRich-Linux.zip](https://github.com/RamonRiosJr/PasteRich/releases/latest/download/PasteRich-Linux.zip)**, extract it, make it executable, and run:
+   ```bash
+   chmod +x PasteRich
+   ./PasteRich
+   ```
+
+---
+
+## Configuration (`config.json` & `style.css`)
+
+Right-click the purple PasteRich tray icon to:
+- Switch **Formatting Profile** (`Word Professional`, `Modern (GitHub)`, `Minimal`, `Academic`, `Code Documentation`)
+- **Change Shortcut...** (1-click presets: `F8`, `Ctrl+Shift+V`, `Alt+V`, `F9`, or any custom shortcut)
+- Toggle **Run on Startup**, **Paste Confirmation**, and **Auto-Check for Updates**
+
+PasteRich persists settings in `config.json` next to the executable:
 
 ```json
 {
     "hotkey": "f8",
-    "theme": "monokai"
+    "theme": "default",
+    "profile": "word_professional",
+    "show_notifications": true,
+    "auto_check_updates": true
 }
 ```
 
-### Custom Styling (`style.css`)
-Want to customize how your pasted tables, fonts, or blockquotes look? Simply create a file named `style.css` in the same directory as `PasteRich`. If detected, PasteRich will automatically use your custom CSS instead of the default GitHub theme!
+---
+
+## Guides & Tutorials
+
+- [How to Paste ChatGPT Responses into Word Without Losing Formatting](https://ramonrios.net/pasterich)
+- [PasteRich Product Page & Live Downloads](https://ramonrios.net/pasterich)
+- [Internal Architecture & Plugin Engine](docs/ARCHITECTURE.md)
+- [Product Positioning & Go-To-Market Playbook](docs/GTM_PLAYBOOK.md)
 
 ---
 
-## 🛠️ Building from Source
+## Building from Source
 
-If you want to compile the executable yourself, PasteRich is built entirely in Python using `PyInstaller`.
+PasteRich is built in Python with `PyInstaller`.
 
-1. Clone the repository and setup your environment:
 ```bash
 git clone https://github.com/RamonRiosJr/PasteRich.git
 cd PasteRich
 python -m venv venv
 ```
 
-2. Activate the virtual environment:
-*   **Windows:** `.\venv\Scripts\activate`
-*   **macOS/Linux:** `source venv/bin/activate`
+Activate your environment:
+- **Windows:** `.\venv\Scripts\activate`
+- **macOS/Linux:** `source venv/bin/activate`
 
-3. Install requirements and compile:
+Install dependencies, run tests, and build:
 ```bash
 pip install -r requirements.txt
+python -m unittest discover -s tests -v
 python build.py
 ```
-The compiled, standalone binary will be generated in the `/dist` directory.
+
+The standalone binary is created inside `dist/`.
 
 ---
 
-## 🤝 Contributing & Architecture
-PasteRich is written in strictly-typed Python (`pasterich.py`). We welcome pull requests for new themes, extended markdown support, or OS-specific optimizations!
+## License
 
-## 📜 License
-Distributed under the **MIT License**. See `LICENSE` for more information.
+Distributed under the **MIT License**. See [LICENSE](LICENSE) for full details.
